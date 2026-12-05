@@ -1,85 +1,156 @@
 
+00:42
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAKUDO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKUDO | Anime World</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:22px;display:flex;justify-content:space-between;align-items:center;background:#111}
-.logo{font-size:30px;font-weight:900;color:#e50914;letter-spacing:3px}
-nav{display:flex;gap:18px;padding:17px 20px;overflow:auto;background:#111}
-nav a{color:white;text-decoration:none;white-space:nowrap}
-.hero{padding:75px 22px 55px;background:linear-gradient(90deg,#090909,#38070b)}
-.hero h1{font-size:43px;margin:0 0 12px}
-.hero p{color:#ddd;line-height:1.5}
-button{border:0;border-radius:5px;padding:12px 20px;font-weight:bold;cursor:pointer}
-.play{background:#e50914;color:white}
-section{padding:20px}
-h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.movie{background:#191919;border-radius:9px;overflow:hidden}
-.poster{height:145px;background:linear-gradient(135deg,#50151b,#151515);display:grid;place-items:center;font-size:35px}
-.movie h3{font-size:15px;margin:10px}
-.movie p{font-size:12px;color:#aaa;margin:0 10px 12px}
-.search{width:100%;padding:14px;border:1px solid #444;border-radius:7px;background:#191919;color:white}
-footer{text-align:center;padding:30px;color:#777}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #252525;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#ed1835}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:#ed1835}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#090909 15%,#27040c 100%);min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.tag{color:#ff334f;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(35px,6vw,65px);margin:14px 0}
+.hero p{color:#bbb;max-width:480px;line-height:1.6}
+.btn{background:#e71939;color:white;border:0;border-radius:6px;padding:13px 22px;font-weight:bold;cursor:pointer;margin-top:12px}
+main{padding:28px 6%}
+.search{width:100%;padding:14px;background:#171717;border:1px solid #333;border-radius:8px;color:white;font-size:15px;margin-bottom:25px;outline:none}
+.search:focus{border-color:#ed1835}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:18px}
+.categories button{white-space:nowrap;background:#191919;color:#ddd;border:1px solid #333;padding:10px 17px;border-radius:20px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#e71939;border-color:#e71939;color:white}
+.section-title{font-size:23px;margin:20px 0}
+.section-title span{color:#ed1835}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}
+.card{background:#151515;border-radius:9px;overflow:hidden;border:1px solid #292929;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#ed1835}
+.poster{height:190px;background:linear-gradient(145deg,#390915,#111 65%,#8d1028);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#ff526b}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 7px}
+.info p{font-size:12px;color:#999;margin:0}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.card-actions button{background:#242424;color:white;border:0;border-radius:5px;padding:8px 10px;cursor:pointer}
+.card-actions button:hover{background:#e71939}
+.empty{color:#999;padding:25px 0}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #222;margin-top:45px;font-size:13px}
+@media(max-width:600px){
+ header{padding:0 5%;height:62px}
+ nav a{margin-left:10px;font-size:12px}
+ .hero{padding:45px 6%;min-height:270px}
+ main{padding:22px 5%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .poster{height:175px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">SAKUDO</div>
-<span>☰</span>
+ <div class="logo">SAKU<span>DO</span></div>
+ <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#catalogue">Animes</a>
+  <a href="#favoris">Favoris</a>
+ </nav>
 </header>
 
-<nav>
-<a href="#">Accueil</a>
-<a href="#films">Films</a>
-<a href="#series">Séries</a>
-<a href="#favoris">Favoris</a>
-</nav>
-
-<div class="hero">
-<h1>Bienvenue sur SAKUDO</h1>
-<p>Ton univers de films et de séries commence ici.</p>
-<button class="play" onclick="document.getElementById('films').scrollIntoView()">▶ Découvrir</button>
-</div>
-
-<section>
-<input class="search" id="search" placeholder="🔍 Rechercher un film ou une série..." oninput="filterMovies()">
+<section class="hero" id="accueil">
+ <div class="tag">日本 • ANIME WORLD</div>
+ <h1>WELCOME TO SAKUDO</h1>
+ <p>Découvre ton prochain anime préféré. Action, aventure, romance et bien plus encore.</p>
+ <button class="btn" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer les animes</button>
 </section>
 
-<section id="films">
-<h2>🔥 À découvrir</h2>
-<div class="grid" id="catalog">
-<div class="movie"><div class="poster">🎬</div><h3>Catalogue cinéma</h3><p>Découvre notre sélection.</p></div>
-<div class="movie"><div class="poster">🚀</div><h3>Science-fiction</h3><p>Voyages et aventures.</p></div>
-<div class="movie"><div class="poster">🕵️</div><h3>Policier</h3><p>Mystères et enquêtes.</p></div>
-<div class="movie"><div class="poster">❤️</div><h3>Romance</h3><p>Histoires et émotions.</p></div>
-</div>
-</section>
+<main id="catalogue">
+ <input class="search" id="search" placeholder="🔎 Rechercher un anime..." oninput="render()">
 
-<section id="series">
-<h2>📺 Séries</h2>
-<p>Une sélection de séries arrive bientôt sur SAKUDO.</p>
-</section>
+ <div class="categories" id="categories">
+  <button class="active" onclick="setCategory('Tous',this)">Tous</button>
+  <button onclick="setCategory('Action',this)">Action</button>
+  <button onclick="setCategory('Aventure',this)">Aventure</button>
+  <button onclick="setCategory('Romance',this)">Romance</button>
+  <button onclick="setCategory('Fantastique',this)">Fantastique</button>
+ </div>
 
-<section id="favoris">
-<h2>❤️ Mes favoris</h2>
-<p>Retrouve bientôt tes contenus préférés ici.</p>
-</section>
+ <h2 class="section-title">🔥 Animes <span>populaires</span></h2>
+ <div class="grid" id="animeGrid"></div>
 
-<footer>© 2026 SAKUDO — Tous droits réservés</footer>
+ <h2 class="section-title" id="favoris">❤️ Mes favoris</h2>
+ <div class="grid" id="favoriteGrid"></div>
+</main>
+
+<footer>
+ <div class="logo">SAKUDO</div>
+ <p>Anime • Passion • Japon</p>
+ <p>© 2026 SAKUDO</p>
+</footer>
 
 <script>
-function filterMovies(){
-const q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.movie').forEach(m=>{
-m.style.display=m.innerText.toLowerCase().includes(q)?'block':'none';
-});
+const animes = [
+ {id:1,title:"Demon Slayer",genre:"Action",description:"Action • Fantastique",symbol:"鬼"},
+ {id:2,title:"One Piece",genre:"Aventure",description:"Aventure • Action",symbol:"海"},
+ {id:3,title:"Jujutsu Kaisen",genre:"Action",description:"Action • Fantastique",symbol:"呪"},
+ {id:4,title:"Your Name",genre:"Romance",description:"Romance • Drame",symbol:"君"},
+ {id:5,title:"Solo Leveling",genre:"Action",description:"Action • Fantastique",symbol:"影"},
+ {id:6,title:"Sword Art Online",genre:"Aventure",description:"Aventure • Fantastique",symbol:"剣"}
+];
+
+let category="Tous";
+let favorites=JSON.parse(localStorage.getItem("sakudo-favorites")||"[]");
+
+function card(anime){
+ return `<article class="card">
+  <div class="poster">${anime.symbol}</div>
+  <div class="info">
+   <h3>${anime.title}</h3>
+   <p>${anime.description}</p>
+   <div class="card-actions">
+    <button onclick="alert('Ajoute ici le lien officiel de visionnage de ${anime.title}.')">Voir</button>
+    <button onclick="toggleFavorite(${anime.id})">${favorites.includes(anime.id)?"❤️":"♡"}</button>
+   </div>
+  </div>
+ </article>`;
 }
+
+function render(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filtered=animes.filter(a=>
+  (category==="Tous"||a.genre===category)&&
+  a.title.toLowerCase().includes(search)
+ );
+ document.getElementById("animeGrid").innerHTML=
+  filtered.length?filtered.map(card).join(""):'<p class="empty">Aucun anime trouvé.</p>';
+
+ const favs=animes.filter(a=>favorites.includes(a.id));
+ document.getElementById("favoriteGrid").innerHTML=
+  favs.length?favs.map(card).join(""):'<p class="empty">Tes favoris apparaîtront ici.</p>';
+}
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("sakudo-favorites",JSON.stringify(favorites));
+ render();
+}
+render();
 </script>
 </body>
 </html>
