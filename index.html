@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAKUDO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center;background:#111}
+.logo{font-size:30px;font-weight:900;color:#e50914;letter-spacing:3px}
+nav{display:flex;gap:18px;padding:17px 20px;overflow:auto;background:#111}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+.hero{padding:75px 22px 55px;background:linear-gradient(90deg,#090909,#38070b)}
+.hero h1{font-size:43px;margin:0 0 12px}
+.hero p{color:#ddd;line-height:1.5}
+button{border:0;border-radius:5px;padding:12px 20px;font-weight:bold;cursor:pointer}
+.play{background:#e50914;color:white}
+section{padding:20px}
+h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.movie{background:#191919;border-radius:9px;overflow:hidden}
+.poster{height:145px;background:linear-gradient(135deg,#50151b,#151515);display:grid;place-items:center;font-size:35px}
+.movie h3{font-size:15px;margin:10px}
+.movie p{font-size:12px;color:#aaa;margin:0 10px 12px}
+.search{width:100%;padding:14px;border:1px solid #444;border-radius:7px;background:#191919;color:white}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SAKUDO</div>
+<span>☰</span>
+</header>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#films">Films</a>
+<a href="#series">Séries</a>
+<a href="#favoris">Favoris</a>
+</nav>
+
+<div class="hero">
+<h1>Bienvenue sur SAKUDO</h1>
+<p>Ton univers de films et de séries commence ici.</p>
+<button class="play" onclick="document.getElementById('films').scrollIntoView()">▶ Découvrir</button>
+</div>
+
+<section>
+<input class="search" id="search" placeholder="🔍 Rechercher un film ou une série..." oninput="filterMovies()">
+</section>
+
+<section id="films">
+<h2>🔥 À découvrir</h2>
+<div class="grid" id="catalog">
+<div class="movie"><div class="poster">🎬</div><h3>Catalogue cinéma</h3><p>Découvre notre sélection.</p></div>
+<div class="movie"><div class="poster">🚀</div><h3>Science-fiction</h3><p>Voyages et aventures.</p></div>
+<div class="movie"><div class="poster">🕵️</div><h3>Policier</h3><p>Mystères et enquêtes.</p></div>
+<div class="movie"><div class="poster">❤️</div><h3>Romance</h3><p>Histoires et émotions.</p></div>
+</div>
+</section>
+
+<section id="series">
+<h2>📺 Séries</h2>
+<p>Une sélection de séries arrive bientôt sur SAKUDO.</p>
+</section>
+
+<section id="favoris">
+<h2>❤️ Mes favoris</h2>
+<p>Retrouve bientôt tes contenus préférés ici.</p>
+</section>
+
+<footer>© 2026 SAKUDO — Tous droits réservés</footer>
+
+<script>
+function filterMovies(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.movie').forEach(m=>{
+m.style.display=m.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
